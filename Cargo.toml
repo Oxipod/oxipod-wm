@@ -1,0 +1,25 @@
+[package]
+name = "oxipod-wm"
+version = "0.1.0"
+edition = "2024"
+description = "Ultra-lightweight X11 Window Manager with borderless fullscreen and 3-layer overlay stacking for Oxipod."
+license = "GPL-3.0-only"
+repository = "https://github.com/Oxipod/oxipod-wm"
+readme = "README.md"
+keywords = ["oxipod", "x11", "window-manager", "gaming", "x11rb"]
+categories = ["os::linux-apis", "gui"]
+
+[dependencies]
+libc = "0.2"
+oxipod-core = { path = "../oxipod-core" }
+oxipod-sys = { path = "../oxipod-sys" }
+thiserror = "2"
+tracing = "0.1"
+x11rb = "0.14"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
